@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title data-th-text="${loggedInUser.name} +' | Add a contact'">Your All Contacts</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body>
+
+<body>
+<div id="content">
+    <div data-th-if="${loggedInUser}">
+        <div data-th-replace="~{user/sidebar:: sidebar}"></div>
+    </div>
+    <div class="sm:pl-64 pt-20" style="height: 1000px">
+        <div class="grid grid-cols-12">
+            <div class="col-span-3"></div>
+            <div class="col-span-12 md:col-span-6 ">
+                <div class="card block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 ">
+                    <div data-th-replace="~{message :: messagebox}"></div>
+                        <h1 class="text-2xl font-semibold">Add New Contact</h1>
+                        <p class="text-gray-500 dark:text-white"> This contact will be stored on cloud.</p>
+                        <form action="" class="mt-5" data-th-action="@{'/user/contacts/add'}" method="post"
+                              data-th-object="${contactsForm}"
+                              enctype="multipart/form-data">
+                            <!-- name -->
+                            <div class="mb-3">
+                                <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Contact
+                                    Name</label>
+                                <div class="relative mb-1">
+                                    <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                        <i class="fa-regular fa-user w-4 h-4"></i>
+                                    </div>
+                                    <input data-th-field="*{name}" type="text" id="name"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                           placeholder="Name">
+                                </div>
+                                <p class="text-red-500" data-th-if="${#fields.hasErrors('name')}"
+                                   data-th-errors="*{name}"
+                                >Email is required</p>
+                            </div>
+                            <!-- email -->
+                            <div class="mb-3">
+                                <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Contact
+                                    Email</label>
+                                <div class="relative mb-1">
+                                    <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                        <i class="fa-regular fa-envelope w-4 h-4"></i>
+                                    </div>
+                                    <input data-th-field="*{email}" type="text" id="email"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                           placeholder="example@gmail.com">
+                                </div>
+                                <p class="text-red-500"
+                                   data-th-if="${#fields.hasErrors('email')}"
+                                   data-th-errors="*{email}"
+                                >Email is required</p>
+                            </div>
+                            <!-- phone number -->
+                            <div class="mb-3">
+                                <label for="phoneNumber"
+                                       class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Contact
+                                    Number</label>
+                                <div class="relative mb-1">
+                                    <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                        <i class="fa-solid fa-phone w-4 h-4"></i>
+                                    </div>
+                                    <input data-th-field="*{phoneNumber}" type="text" id="phoneNumber"
+                                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                           placeholder="9876543210">
+                                </div>
+                                <p class="text-red-500"
+                                   data-th-if="${#fields.hasErrors('phoneNumber')}"
+                                   data-th-errors="*{phoneNumber}"
+                                >Phone Number is required</p>
+                            </div>
+                            <!-- address-->
+                            <div class="mb-3">
+                                <label for="address" class="block mb-2.5 text-sm font-medium text-heading">Contact
+                                    address</label>
+                                <textarea data-th-field="*{address}" id="address" rows="4"
+                                          class="bg-neutral-secondary-medium rounded-lg text-heading text-sm rounded-base focus:ring-brand block w-full p-3.5 shadow-xs placeholder:text-body dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                          placeholder="Write Contact's address here..."></textarea>
+                            </div>
+                            <!-- description-->
+                            <div class="mb-3">
+                                <label for="description" class="block mb-2.5 text-sm font-medium text-heading">Contact
+                                    description</label>
+                                <textarea data-th-field="*{description}" id="description" rows="4"
+                                          class="bg-neutral-secondary-medium rounded-lg text-heading text-sm rounded-base focus:ring-brand block w-full p-3.5 shadow-xs placeholder:text-body dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                          placeholder="Write Contact's description here..."></textarea>
+                            </div>
+                            <!-- social links-->
+                            <div class="flex space-x-3">
+                                <!--website link -->
+                                <div class="w-full">
+                                    <div class="mb-3">
+                                        <label for="websiteLink"
+                                               class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Website
+                                            link</label>
+                                        <div class="relative mb-6">
+                                            <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                                <i class="fa-solid fa-earth-americas w-4 h-4"></i>
+                                            </div>
+                                            <input data-th-field="*{websiteLink}" type="text" id="websiteLink"
+                                                   class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                   placeholder="http://website.com">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full">
+                                    <div>
+                                        <label for="socialLink"
+                                               class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Social
+                                            Link</label>
+                                        <div class="relative mb-6">
+                                            <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                                <i class="fa-brands fa-linkedin w-4 h-4"></i>
+                                            </div>
+                                            <input data-th-field="*{socialLink}" type="text" id="socialLink"
+                                                   class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                   placeholder="http://linkedin.com">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- profile pic upload -->
+                            <div class="mb-3">
+                                <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                       for="image_file_input">Upload Contact's picture</label>
+                                <input data-th-field="*{picture}"
+                                       class="block w-full mb-5 text-xs text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
+                                       id="image_file_input" type="file">
+
+
+                                <img class="max-h-52 mx-auto rounded-lg shadow m-3" src="" id="upload_image_preview" alt="">
+                            </div>
+                            <!-- fav checkbox -->
+                            <div class="flex items-center mb-3">
+                                <input data-th-field="*{favorite}" id="favorite" type="checkbox" value=""
+                                       class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                                <label for="favorite" class="select-none ms-2 text-sm font-medium text-heading">Is this
+                                    contact your favourite?</label>
+                            </div>
+                            <div class="mb-3 flex justify-center space-x-3">
+                                <button
+                                        type="submit"
+                                        class="px-3 py-2 rounded bg-gray-800 hover:bg-gray text-white dark:bg-blue-800 dark:hover:bg-blue-900"
+                                >
+                                    Save Contact
+                                </button>
+                                <button
+                                        type="reset"
+                                        class="px-3 py-2 rounded bg-red-800 hover:bg-orange text-white dark:bg-red-800 dark:hover:bg-red-800"
+                                >
+                                    Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script data-th-src="@{'/js/admin.js'}"></script>
+    <script>
+        console.log("this is profile page");
+    </script>
+</body>
+</html>

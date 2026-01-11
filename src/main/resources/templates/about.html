@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html
+        lang="en"
+        th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+<head>
+    <title>About Us</title>
+</head>
+
+<body>
+<div id="content" class="border border-gray-200 dark:border-gray-700">
+
+    <!-- Hero Section -->
+    <section class="bg-blue-600 dark:bg-blue-700 text-white py-20 animate__animated animate__fadeInDown">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-4">About Contact Manager</h1>
+            <p class="text-lg max-w-3xl mx-auto">
+                Contact Manager is built to help individuals and teams store, manage, and access their contacts
+                securely—anytime, anywhere.
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Mission -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto max-w-4xl text-center px-6">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 dark:text-gray-100">
+                Our Mission
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+                Our mission is to simplify contact management while maintaining the highest standards of security
+                and usability. We believe software should be powerful, intuitive, and accessible to everyone.
+            </p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-gray-100 dark:bg-gray-900">
+        <div class="container mx-auto text-center px-6">
+            <h2 class="text-3xl font-bold mb-12 text-gray-900 dark:text-gray-100">
+                Why Choose Us?
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- UPDATED CARD -->
+                <div
+                        class="p-6 bg-white dark:bg-gray-800 rounded shadow
+                               hover:shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-cloud text-blue-600 dark:text-blue-400 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                        Cloud-Based Storage
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        All your contacts are securely stored in the cloud, allowing seamless access across
+                        devices without worrying about data loss.
+                    </p>
+                </div>
+
+                <div
+                        class="p-6 bg-white dark:bg-gray-800 rounded shadow
+                               hover:shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-bolt text-blue-600 dark:text-blue-400 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                        Fast & Reliable
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Optimized backend architecture ensures fast performance and high availability.
+                    </p>
+                </div>
+
+                <div
+                        class="p-6 bg-white dark:bg-gray-800 rounded shadow
+                               hover:shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-users text-blue-600 dark:text-blue-400 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                        User-Centric Design
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Designed with real users in mind to ensure clarity, simplicity, and ease of use.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto max-w-5xl px-6 md:px-12">
+            <h2 class="text-3xl font-bold mb-8 text-gray-900 dark:text-gray-100 text-center">
+                Our Story
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+                Contact Manager started as a simple idea: managing contacts shouldn’t be complicated.
+                Over time, it evolved into a full-featured platform built using modern backend technologies,
+                scalable architecture, and clean UI principles.
+                <br/><br/>
+                Today, Contact Manager serves users who value productivity, reliability, and data security.
+            </p>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="py-20 bg-gray-100 dark:bg-gray-900">
+        <div class="container mx-auto text-center px-6">
+            <h2 class="text-3xl font-bold mb-12 text-gray-900 dark:text-gray-100">
+                Technology We Use
+            </h2>
+
+            <div class="flex flex-wrap justify-center gap-6">
+                <span class="px-6 py-3 bg-white dark:bg-gray-800 rounded shadow text-gray-800 dark:text-gray-200">
+                    Java
+                </span>
+                <span class="px-6 py-3 bg-white dark:bg-gray-800 rounded shadow text-gray-800 dark:text-gray-200">
+                    Spring Boot
+                </span>
+                <span class="px-6 py-3 bg-white dark:bg-gray-800 rounded shadow text-gray-800 dark:text-gray-200">
+                    Hibernate
+                </span>
+                <span class="px-6 py-3 bg-white dark:bg-gray-800 rounded shadow text-gray-800 dark:text-gray-200">
+                    PostgreSQL
+                </span>
+                <span class="px-6 py-3 bg-white dark:bg-gray-800 rounded shadow text-gray-800 dark:text-gray-200">
+                    Thymeleaf
+                </span>
+                <span class="px-6 py-3 bg-white dark:bg-gray-800 rounded shadow text-gray-800 dark:text-gray-200">
+                    Tailwind CSS
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-blue-600 dark:bg-blue-700 text-white py-20 animate__animated animate__fadeInUp">
+        <div class="container mx-auto text-center px-6">
+            <h2 class="text-3xl font-bold mb-4">Start Managing Your Contacts Today</h2>
+            <p class="text-lg mb-8">
+                Join thousands of users who trust Contact Manager with their data.
+            </p>
+            <a href="/signup"
+               class="bg-white dark:bg-gray-900 text-blue-600 dark:text-white
+                      px-6 py-3 rounded-full font-semibold
+                      hover:bg-gray-100 dark:hover:bg-gray-800 transition duration-300">
+                Get Started
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-black text-gray-300 py-8">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2026 Contact Manager. All rights reserved.</p>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    console.log("About page");
+</script>
+</body>
+</html>

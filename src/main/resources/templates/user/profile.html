@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title data-th-text="${loggedInUser.name} +' | Profile'">Profile Page</title>
+</head>
+
+<body>
+<div id="content">
+
+    <!-- user is logged in : sidebar -->
+
+    <div th:if="${loggedInUser}">
+        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+    </div>
+
+    <div class="sm:pl-64 pt-20" style="height: 1000px">
+        <div class="flex items-center justify-center pt-24 flex-col">
+            <!--  profile card -->
+            <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg max-w-2xl w-full">
+                <div class="flex flex-col items-center">
+                    <img th:src="@{*{loggedInUser.profilePic}}"
+                         th:attr="onerror='this.onerror=null;this.src=\'' + @{/images/11539820.png} + '\';'" alt="Profile Photo" class="w-44 h-44 rounded-full shadow-lg object-cover mb-4">
+                    <h2 class="text-2xl font-semibold mb-2" data-th-text=${loggedInUser.name}>User Name</h2>
+                    <p class=" mb-2" data-th-text="${loggedInUser.email}">user.email@example.com</p>
+                    <p class=" mb-2" data-th-text="${loggedInUser.phoneNumber}">123-456-7890</p>
+                    <p class=" mb-4 text-center" data-th-text="${loggedInUser.about}">About the user...</p>
+                    <a th:href="@{/user/edit}"
+                       class="inline-block px-3 py-2 rounded bg-gray-800 hover:bg-gray-900 text-white dark:bg-blue-800 dark:hover:bg-blue-900">
+                        Edit Profile
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log("this is profile page");
+    </script>
+
+</div>
+</body>
+
+</html>

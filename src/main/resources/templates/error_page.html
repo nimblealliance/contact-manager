@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title>Error Page</title>
+</head>
+
+<body>
+<div id="content" class="text-center mt-5 md:w-1/2 mx-auto">
+
+    <div data-th-replace="message::messagebox"> </div>
+
+    <a href="/login">
+        <button
+                type="submit"
+                class="px-3 py-2 rounded bg-gray-800 hover:bg-gray text-white dark:bg-blue-800 dark:hover:bg-blue-900"
+        >
+            Resend Link
+        </button>
+    </a>
+</div>
+<script>
+    console.log("Home page")
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title data-th-text="${loggedInUser.name} +' | Dashboard'">Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body>
+
+<div id="content">
+
+    <div data-th-if="${loggedInUser}">
+        <div data-th-replace="~{user/sidebar:: sidebar}"></div>
+    </div>
+
+    <div class="sm:pl-64 pt-20">
+        <h1 class="text-5xl text-center pt-10 mb-10">Welcome Back, <span data-th-text=${loggedInUser.name}></span></h1>
+
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-6">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 border: 2px solid">
+
+                <!-- Total Contacts -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-xl shadow">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                            Total Contacts
+                        </h3>
+                        <i class="fa-solid fa-address-book text-blue-600"></i>
+                    </div>
+                    <p class="text-center mt-3 text-5xl font-semibold text-gray-900 dark:text-white">
+                        128
+                    </p>
+                </div>
+
+                <!-- Favorites -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-xl shadow">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                            Favorites
+                        </h3>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-center mt-3 text-5xl font-semibold text-gray-900 dark:text-white">
+                        18
+                    </p>
+                </div>
+
+                <!-- Messages Sent -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-xl border-blue-700 shadow">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                            Messages Sent
+                        </h3>
+                        <i class="fa-solid fa-paper-plane text-green-500"></i>
+                    </div>
+                    <p class="text-center mt-3 text-5xl font-semibold text-gray-900 dark:text-white">
+                        56
+                    </p>
+                </div>
+
+            </div>
+
+
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4 mt-4">
+                Quick Actions
+            </h2>
+
+            <div class="flex flex-wrap gap-4">
+                <a th:href="@{/user/contacts/add}"
+                   class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">
+                    Add Contact
+                </a>
+
+                <a th:href="@{/user/contacts/all}"
+                   class="px-4 py-2 rounded bg-gray-800 text-white hover:bg-gray-900 dark:bg-gray-700 dark:hover:bg-gray-600">
+                    View Contacts
+                </a>
+
+                <a th:href="@{/user/contacts/favourites}"
+                   class="px-4 py-2 rounded bg-green-700 text-white hover:bg-green-900">
+                    Favourites
+                </a>
+
+                <a th:href="@{/user/contacts/direct_message}"
+                   class="px-4 py-2 rounded bg-yellow-500 text-white hover:bg-yellow-700">
+                    Direct Message
+                </a>
+            </div>
+        </div>
+
+
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<script>
+    console.log("Dashboard page");
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html
+        lang="en"
+        th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+<head>
+    <title>Our Services</title>
+</head>
+
+<body>
+<div id="content" class="border border-gray-200 dark:border-gray-700">
+
+    <!-- Hero Section -->
+    <section class="bg-blue-600 dark:bg-blue-700 text-white py-20 animate__animated animate__fadeInDown">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-4 pt-10">Our Services</h1>
+            <p class="text-lg max-w-3xl mx-auto">
+                Powerful features designed to simplify contact management and improve productivity.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto text-center px-6">
+            <h2 class="text-3xl font-bold mb-12 text-gray-900 dark:text-gray-100">
+                What We Offer
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Add Contact -->
+                <div
+                        class="p-6 bg-gray-100 dark:bg-gray-800 rounded shadow
+                               hover:shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-user-plus text-blue-600 dark:text-blue-400 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                        Add & Manage Contacts
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Easily add, edit, and organize your contacts with an intuitive and user-friendly interface.
+                    </p>
+                </div>
+
+                <!-- Send Email -->
+                <div
+                        class="p-6 bg-gray-100 dark:bg-gray-800 rounded shadow
+                               hover:shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-envelope text-blue-600 dark:text-blue-400 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                        Send Emails Directly
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Send emails to your contacts directly from the platform without switching applications.
+                    </p>
+                </div>
+
+                <!-- Export Contacts -->
+                <div
+                        class="p-6 bg-gray-100 dark:bg-gray-800 rounded shadow
+                               hover:shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-file-export text-blue-600 dark:text-blue-400 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                        Export Contacts
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Export your contacts in common formats for backups, sharing, or external integrations.
+                    </p>
+                </div>
+
+                <!-- Centralized Storage -->
+                <div
+                        class="p-6 bg-gray-100 dark:bg-gray-800 rounded shadow
+                               hover:shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-database text-blue-600 dark:text-blue-400 text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                        Centralized Contact Storage
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Store all your contacts securely in one centralized location for easy access and management.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Helps -->
+    <section class="py-20 bg-gray-100 dark:bg-gray-900">
+        <div class="container mx-auto max-w-5xl px-6 text-center">
+            <h2 class="text-3xl font-bold mb-8 text-gray-900 dark:text-gray-100">
+                How Our Services Help You
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+                Whether you're an individual managing personal contacts or a team handling customer data,
+                Contact Manager helps you stay organized, save time, and work more efficiently with all
+                your contacts in one place.
+            </p>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="bg-blue-600 dark:bg-blue-700 text-white py-20 animate__animated animate__fadeInUp">
+        <div class="container mx-auto text-center px-6">
+            <h2 class="text-3xl font-bold mb-4">Get Started with Our Services</h2>
+            <p class="text-lg mb-8">
+                Experience a smarter way to manage your contacts.
+            </p>
+            <a href="#"
+               class="bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400
+                      px-6 py-3 rounded-full font-semibold
+                      hover:bg-gray-100 dark:hover:bg-gray-800 transition duration-300">
+                Try It Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-black text-gray-300 py-8">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2026 Contact Manager. All rights reserved.</p>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    console.log("Services page");
+</script>
+</body>
+</html>
